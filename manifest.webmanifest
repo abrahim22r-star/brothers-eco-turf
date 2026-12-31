@@ -1,0 +1,25 @@
+{
+  "name": "ব্রাদার্স ইকো টার্ফ",
+  "short_name": "Eco Turf",
+  "lang": "bn",
+  "description": "আর্টিফিশিয়াল টার্ফ বুকিং, হিসাব ও অ্যাডমিন অ্যাপ",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f1e8",
+  "theme_color": "#12372a",
+  "icons": [
+    {
+      "src": "icons/logo.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

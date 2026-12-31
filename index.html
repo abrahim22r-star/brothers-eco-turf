@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#12372a">
+  <meta name="description" content="ব্রাদার্স ইকো টার্ফ বুকিং অ্যাপ">
+  <title>ব্রাদার্স ইকো টার্ফ</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <button class="brand" id="homeBtn" type="button" aria-label="হোম">
+        <img class="brand-logo" src="icons/logo.jpeg" alt="ব্রাদার্স ইকো টার্ফ লোগো">
+        <span>
+          <strong id="brandName">ব্রাদার্স ইকো টার্ফ</strong>
+          <small id="brandLocation">লামা পৌরসভার দক্ষিণ পাশে, লামা, বান্দরবান</small>
+        </span>
+      </button>
+      <button class="icon-btn" id="adminBtn" type="button" aria-label="আপডেট ও অ্যাডমিন">⚙</button>
+    </header>
+
+    <section id="mainView" class="view">
+      <nav class="quick-actions" id="quickActions" aria-label="মেনু">
+        <button type="button" data-view="bookingView" data-menu-key="booking">
+          <span class="action-icon icon-booking" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="5" y="7" rx="4" width="22" height="20"/><path d="M10 4v7M22 4v7M7 12h18"/><path d="M16 15v7M12.5 18.5h7"/></svg></span><strong>বুকিং</strong>
+        </button>
+        <button type="button" data-view="detailsView" data-menu-key="details">
+          <span class="action-icon icon-details" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="5" y="5" rx="3" width="22" height="22"/><path d="M9 11h14M9 16h14M9 21h8"/><circle cx="21" cy="21" r="4"/></svg></span><strong>বুকিং চিত্র</strong>
+        </button>
+        <button type="button" data-view="financeView" data-menu-key="finance">
+          <span class="action-icon icon-finance" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="5" y="7" rx="4" width="22" height="18"/><path d="M16 11v10M12 13h6.5a3 3 0 0 1 0 6H12"/></svg></span><strong>আয় ও ব্যয়</strong>
+        </button>
+        <button type="button" data-view="shareholdersView" data-menu-key="shareholders">
+          <span class="action-icon icon-shareholders" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="9" r="4"/><circle cx="8" cy="12" r="3"/><circle cx="24" cy="12" r="3"/><path d="M9 25v-3a7 7 0 0 1 14 0v3M3 25v-2a5 5 0 0 1 8-4M29 25v-2a5 5 0 0 0-8-4"/></svg></span><strong>শেয়ার হোল্ডার</strong>
+        </button>
+        <button type="button" data-view="galleryView" data-menu-key="gallery">
+          <span class="action-icon icon-gallery" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="4" y="6" rx="4" width="24" height="20"/><circle cx="11" cy="12" r="3"/><path d="m7 23 6-6 4 4 3-3 5 5"/></svg></span><strong>গ্যালারি</strong>
+        </button>
+        <button type="button" data-view="shareView" data-menu-key="share">
+          <span class="action-icon icon-share" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="8" cy="16" r="4"/><circle cx="24" cy="8" r="4"/><circle cx="24" cy="24" r="4"/><path d="m11.5 14.2 9-4.4M11.5 17.8l9 4.4"/></svg></span><strong>লিংক ও শেয়ার</strong>
+        </button>
+      </nav>
+
+      <section id="paymentStrip" class="payment-strip">
+        <div class="payment-channel" role="group" aria-label="পেমেন্ট নম্বর">
+          <span class="method-dot bkash" aria-label="বিকাশ ও নগদ">B/N</span>
+          <button type="button" class="payment-number" id="copyPayment" title="বিকাশ ও নগদ নম্বর কপি"><small>বিকাশ / নগদ নম্বর</small><strong id="paymentNumber">01615442626</strong><b>⧉ কপি</b></button>
+          <button type="button" class="whatsapp-mini" id="whatsappChannel" title="WhatsApp" aria-label="WhatsApp">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.1 3A12.7 12.7 0 0 0 5.3 22.2L3.8 28l6-1.5A12.7 12.7 0 1 0 16.1 3Zm7.5 18.2c-.3.8-1.8 1.6-2.5 1.7-.7.1-1.6.2-2.6-.1-.6-.2-1.4-.4-2.4-.9a10.7 10.7 0 0 1-5.1-4.6c-.9-1.2-1.7-2.7-1.8-4.2 0-1.5.8-2.8 1.1-3.2.3-.4.7-.5 1-.5h.7c.2 0 .5-.1.8.6.3.8 1 2.5 1.1 2.7.1.2.1.5 0 .7-.2.3-.3.5-.5.8l-.7.7c-.2.2-.4.5-.2.9.2.4 1 1.7 2.2 2.7a10 10 0 0 0 3.2 1.9c.4.2.7.2.9-.1.3-.3 1-1.2 1.3-1.6.3-.4.6-.3 1-.2.4.2 2.5 1.2 2.9 1.4.4.2.7.3.8.5.1.2.1.9-.2 1.7Z"/></svg>
+          </button>
+          <button type="button" class="public-install" id="publicInstall" hidden>অ্যাপ ইনস্টল</button>
+        </div>
+        <p class="booking-warning">স্লট শুরু হওয়ার কমপক্ষে <strong>১০ মিনিট আগে</strong> মাঠে উপস্থিত থাকুন।</p>
+      </section>
+
+      <section id="bookingView" class="content-view">
+        <div class="booking-layout">
+          <div class="booking-column">
+            <article class="card booking-card">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">নতুন বুকিং</p>
+                  <h2>দিন বা রাতের স্লট বাছাই করুন</h2>
+                  <p class="booking-help">তারিখ ও দিন/রাতের স্লট বেছে নিন। বুক হওয়া স্লট অকার্যকর থাকবে।</p>
+                </div>
+                <label class="date-field">
+                  <span>তারিখ</span>
+                  <input id="bookingDate" type="date" required>
+                </label>
+              </div>
+
+              <div class="period-tabs" role="tablist">
+                <button type="button" class="period active expanded" data-period="day"><span>☀️</span><span><strong>দিনের বুকিং</strong><b id="dayPrice">৳১০০০</b></span></button>
+                <button type="button" class="period" data-period="night"><span>🌙</span><span><strong>রাতের বুকিং</strong><b id="nightPrice">৳১২০০</b></span></button>
+              </div>
+              <div class="slots" id="slots"></div>
+            </article>
+
+            <form id="bookingForm" class="card customer-card">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">গ্রাহকের তথ্য</p>
+                  <h2>আপনার তথ্য পূরণ করুন</h2>
+                </div>
+                <div class="selected-price" id="selectedPrice">স্লট বাছাই করুন</div>
+              </div>
+              <div class="form-grid">
+                <label class="field"><span>নাম</span><input id="customerName" type="text" placeholder="পূর্ণ নাম" required></label>
+                <label class="field"><span>মোবাইল নম্বর</span><input id="customerPhone" type="tel" inputmode="tel" placeholder="01XXXXXXXXX" required pattern="01[0-9]{9}"></label>
+                <label class="field"><span>পেমেন্ট মাধ্যম</span><select id="paymentMethod" required><option value="বিকাশ">বিকাশ</option><option value="নগদ">নগদ</option><option value="ক্যাশ">মাঠে ক্যাশ</option></select></label>
+                <label class="field" id="transactionField"><span>লেনদেন / ট্রানজেকশন নম্বর</span><input id="transactionId" type="text" placeholder="Transaction ID"></label>
+              </div>
+              <button id="submitBooking" class="primary-btn" type="submit">বুকিং নিশ্চিত করুন</button>
+            </form>
+          </div>
+
+          <aside class="booking-side">
+            <article class="card summary-card">
+              <p class="eyebrow">দ্রুত সারসংক্ষেপ</p>
+              <div class="summary-row"><span>আজকের বুকিং</span><strong id="todayBookingCount">০</strong></div>
+              <div class="summary-row"><span>উপলব্ধ স্লট</span><strong id="availableCount">১২</strong></div>
+            </article>
+          </aside>
+        </div>
+      </section>
+
+      <section id="detailsView" class="content-view" hidden>
+        <article class="card data-card">
+          <div class="section-heading">
+            <div><p class="eyebrow">বুকিং তালিকা</p><h2>বুকিং চিত্র</h2></div>
+            <label class="date-field"><span>তারিখ বাছাই</span><input id="detailsDate" type="date"></label>
+          </div>
+          <div class="table-wrap">
+            <table><thead><tr><th>তারিখ</th><th>সময়</th><th>গ্রাহক</th><th>পেমেন্ট</th><th>পরিমাণ</th></tr></thead><tbody id="detailsTable"></tbody></table>
+          </div>
+        </article>
+      </section>
+
+      <section id="financeView" class="content-view" hidden>
+        <div class="summary-grid">
+          <article class="summary-card"><span>মোট আয়</span><strong id="totalIncome">৳০</strong></article>
+          <article class="summary-card"><span>মোট ব্যয়</span><strong id="totalExpense">৳০</strong></article>
+          <article class="summary-card profit"><span>মোট লাভ</span><strong id="totalProfit">৳০</strong></article>
+        </div>
+        <article class="card data-card">
+          <div class="section-heading"><div><p class="eyebrow">হিসাবখাতা</p><h2>আয় ও ব্যয় যোগ করুন</h2></div></div>
+          <form id="ledgerForm" class="ledger-form">
+            <label class="field"><span>ধরন</span><select id="ledgerType"><option value="income">আয় (+)</option><option value="expense">ব্যয় (-)</option></select></label>
+            <label class="field"><span>পরিমাণ</span><input id="ledgerAmount" type="number" min="1" required></label>
+            <label class="field"><span>বিবরণ</span><input id="ledgerNote" type="text" placeholder="যেমন: বিদ্যুৎ বিল" required></label>
+            <button class="primary-btn" type="submit">যোগ করুন</button>
+          </form>
+          <div id="ledgerList" class="ledger-list"></div>
+        </article>
+      </section>
+
+      <section id="shareholdersView" class="content-view" hidden>
+        <article class="card data-card">
+          <div class="section-heading"><div><p class="eyebrow">শেয়ারদারদের তথ্য</p><h2>শেয়ার হোল্ডারগণ</h2></div></div>
+          <div id="shareholdersList" class="people-grid"></div>
+        </article>
+      </section>
+
+      <section id="galleryView" class="content-view" hidden>
+        <article class="card data-card">
+          <div class="section-heading"><div><p class="eyebrow">ফটো সংগ্রহ</p><h2>গ্যালারি</h2></div></div>
+          <div id="galleryGrid" class="gallery-grid"></div>
+        </article>
+      </section>
+
+      <section id="shareView" class="content-view" hidden>
+        <article class="card share-card">
+          <div class="share-mark">↗</div>
+          <p class="eyebrow">অ্যাপ লিংক</p>
+          <h2>বন্ধুদের সাথে শেয়ার করুন</h2>
+          <p id="shareUrl" class="share-url"></p>
+          <div class="form-grid">
+            <button id="shareAppBtn" class="primary-btn" type="button">শেয়ার করুন</button>
+            <button id="copyAppBtn" class="outline-btn" type="button">লিংক কপি</button>
+            <button id="downloadAppBtn" class="outline-btn" type="button">অ্যাপ ডাউনলোড / ইনস্টল</button>
+          </div>
+        </article>
+      </section>
+    </section>
+
+    <section id="adminView" class="view" hidden>
+      <div id="loginPanel" class="card login-card">
+        <img class="login-logo" src="icons/logo.jpeg" alt="লোগো">
+        <p class="eyebrow">সুরক্ষিত আপডেট প্যানেল</p>
+        <h2>লগইন করুন</h2>
+        <form id="loginForm">
+          <label class="field"><span>পাসওয়ার্ড</span><input id="adminPassword" type="password" autocomplete="current-password" required></label>
+          <button class="primary-btn" type="submit">প্রবেশ</button>
+        </form>
+      </div>
+
+      <div id="adminPanel" hidden>
+        <div class="admin-heading">
+          <div><p class="eyebrow">কন্ট্রোল প্যানেল</p><h1>আপডেট ও ম্যানেজমেন্ট</h1></div>
+          <button id="logoutBtn" class="outline-btn" type="button">লগআউট</button>
+        </div>
+        <nav class="admin-tabs" role="tablist">
+          <button class="tab active" data-tab="updatesTab" type="button">স্মার্ট আপডেট</button>
+          <button class="tab" data-tab="settingsTab" type="button">সেটিংস</button>
+          <button class="tab" data-tab="bookingsAdminTab" type="button">বুকিং</button>
+          <button class="tab" data-tab="shareholdersAdminTab" type="button">শেয়ার হোল্ডার</button>
+          <button class="tab" data-tab="galleryAdminTab" type="button">গ্যালারি</button>
+        </nav>
+
+        <div id="updatesTab" class="tab-panel">
+          <article class="card update-card">
+            <div class="section-heading"><div><p class="eyebrow">টেক্সট বা ভয়েস</p><h2>কি পরিবর্তন করবেন?</h2></div></div>
+            <button id="voiceBtn" class="outline-btn voice-btn" type="button">🎙️ ভয়েস দিয়ে বলুন</button>
+            <label class="field"><span>পরিবর্তনের নির্দেশনা</span><textarea id="updateInstruction" rows="3" placeholder="যেমন: দিনের দাম ১২০০ টাকা করো"></textarea></label>
+            <button id="applyUpdate" class="primary-btn" type="button">পরিবর্তন প্রয়োগ করুন</button>
+            <div id="updateResult" class="result-box" hidden></div>
+          </article>
+        </div>
+
+        <div id="settingsTab" class="tab-panel" hidden>
+          <article class="card data-card">
+            <h2>অ্যাপ সেটিংস</h2>
+            <form id="settingsForm" class="settings-grid">
+              <label class="field"><span>অ্যাপের নাম</span><input id="settingName"></label>
+              <label class="field"><span>লোকেশন</span><input id="settingLocation"></label>
+              <label class="field"><span>দিনের দাম</span><input id="settingDayPrice" type="number" min="1"></label>
+              <label class="field"><span>রাতের দাম</span><input id="settingNightPrice" type="number" min="1"></label>
+              <label class="field"><span>বিকাশ নম্বর</span><input id="settingPaymentNumber"></label>
+              <label class="field"><span>নগদ নম্বর</span><input id="settingNagadNumber"></label>
+              <label class="field"><span>WhatsApp নম্বর</span><input id="settingWhatsAppNumber"></label>
+              <label class="field"><span>নতুন পাসওয়ার্ড</span><input id="settingPassword" type="password" placeholder="খালি রাখলে পরিবর্তন হবে না"></label>
+              <label class="field"><span>লোগো পরিবর্তন</span><input id="settingsLogoUpload" type="file" accept="image/*"></label>
+              <fieldset class="custom-fields">
+                <legend>অতিরিক্ত ঘর <button type="button" id="addCustomField" class="add-round" title="নতুন ঘর যোগ করুন">+</button></legend>
+                <div id="customSettingsRows"></div>
+              </fieldset>
+              <fieldset class="menu-fields"><legend>মুল অপশন</legend>
+                <div class="menu-control"><input type="checkbox" id="menuBooking" checked><label for="menuBooking">বুকিং</label><button type="button" class="toggle-menu" data-toggle-menu="booking" aria-label="বুকিং অপশন কমান বা বাড়ান">−</button></div>
+                <div class="menu-control"><input type="checkbox" id="menuDetails" checked><label for="menuDetails">বুকিং চিত্র</label><button type="button" class="toggle-menu" data-toggle-menu="details" aria-label="বুকিং চিত্র অপশন কমান বা বাড়ান">−</button></div>
+                <div class="menu-control"><input type="checkbox" id="menuFinance" checked><label for="menuFinance">আয় ও ব্যয়</label><button type="button" class="toggle-menu" data-toggle-menu="finance" aria-label="আয় ও ব্যয় অপশন কমান বা বাড়ান">−</button></div>
+                <div class="menu-control"><input type="checkbox" id="menuShareholders" checked><label for="menuShareholders">শেয়ার হোল্ডার</label><button type="button" class="toggle-menu" data-toggle-menu="shareholders" aria-label="শেয়ার হোল্ডার অপশন কমান বা বাড়ান">−</button></div>
+                <div class="menu-control"><input type="checkbox" id="menuGallery" checked><label for="menuGallery">গ্যালারি</label><button type="button" class="toggle-menu" data-toggle-menu="gallery" aria-label="গ্যালারি অপশন কমান বা বাড়ান">−</button></div>
+                <div class="menu-control"><input type="checkbox" id="menuShare" checked><label for="menuShare">লিংক ও শেয়ার</label><button type="button" class="toggle-menu" data-toggle-menu="share" aria-label="লিংক ও শেয়ার অপশন কমান বা বাড়ান">−</button></div>
+              </fieldset>
+              <button class="primary-btn" type="submit">সেভ করুন</button>
+            </form>
+          </article>
+        </div>
+
+        <div id="bookingsAdminTab" class="tab-panel" hidden>
+          <article class="card data-card">
+            <div class="section-heading"><h2>সাম্প্রতিক বুকিং</h2></div>
+            <div class="table-wrap"><table><thead><tr><th>তারিখ</th><th>সময়</th><th>গ্রাহক</th><th>পরিমাণ</th><th>পেমেন্ট</th><th></th></tr></thead><tbody id="adminBookingTable"></tbody></table></div>
+          </article>
+        </div>
+
+        <div id="shareholdersAdminTab" class="tab-panel" hidden>
+          <article class="card data-card">
+            <div class="section-heading"><h2>শেয়ার হোল্ডার যোগ করুন</h2><button type="button" class="add-round" id="clearShareholderForm" title="নতুন শেয়ার হোল্ডার">+</button></div>
+            <form id="shareholderForm" class="settings-grid">
+              <label class="field"><span>নাম</span><input id="shareholderName" required></label>
+              <label class="field"><span>মোবাইল / WhatsApp</span><input id="shareholderPhone" type="tel" required></label>
+              <label class="field"><span>নমিনির নাম</span><input id="shareholderNominee" required></label>
+              <label class="field"><span>নমিনির সঙ্গে সম্পর্ক</span><input id="shareholderRelation" placeholder="যেমন: স্ত্রী / ছেলে / ভাই"></label>
+              <label class="field"><span>ছবি</span><input id="shareholderPhoto" type="file" accept="image/*"></label>
+              <button class="primary-btn" type="submit">যোগ করুন</button>
+            </form>
+          </article>
+        </div>
+
+        <div id="galleryAdminTab" class="tab-panel" hidden>
+          <article class="card data-card">
+            <h2>গ্যালারি ছবি যোগ করুন</h2>
+            <label class="field"><span>ছবি নির্বাচন</span><input id="galleryUpload" type="file" accept="image/*" multiple></label>
+            <label class="field logo-upload-field"><span>লোগো পরিবর্তন</span><input id="logoUpload" type="file" accept="image/*"></label>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="view-controls" id="viewControls" aria-label="ডিসপ্লে সেটিংস">
+    <button type="button" class="view-mode active" data-view-mode="auto" title="অটো এডজাস্ট">অটো</button>
+    <button type="button" class="view-mode" data-view-mode="mobile" title="মোবাইল মোড">মোবাইল</button>
+    <button type="button" class="view-mode" data-view-mode="desktop" title="কম্পিউটার মোড">কম্পিউটার</button>
+    <span class="zoom-controls">
+      <button type="button" id="zoomOut" title="জুম আউট">−</button>
+      <button type="button" id="zoomReset" title="জুম রিসেট">১০০%</button>
+      <button type="button" id="zoomIn" title="জুম ইন">+</button>
+    </span>
+  </div>
+
+  <footer class="developer-footer">
+    <span>ডেভেলপার: আব্দুর রহিম</span>
+    <span>01613284662</span>
+    <a href="https://wa.me/8801613284662" target="_blank" rel="noopener" aria-label="ডেভেলপারকে WhatsApp করুন">ও WhatsApp</a>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
