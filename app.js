@@ -252,15 +252,11 @@ function renderSlots() {
     });
     $("slots").appendChild(button);
   });
-  $("availableCount").textContent = bnNumber(available);
   if (!selectedSlot) $("selectedPrice").textContent = "স্লট বাছাই করুন";
   renderSummary();
 }
 
 function renderSummary() {
-  const today = toLocalDate();
-  const count = state.bookings.filter((booking) => booking.date === today).length;
-  $("todayBookingCount").textContent = bnNumber(count);
 }
 
 $("bookingForm").addEventListener("submit", (event) => {

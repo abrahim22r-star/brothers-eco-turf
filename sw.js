@@ -1,4 +1,4 @@
-const CACHE = "brothers-eco-turf-v4";
+const CACHE = "brothers-eco-turf-v5";
 const ASSETS = [
   "./",
   "./index.html",
